@@ -1,7 +1,7 @@
-const SUPABASE_URL = 'https://edocckturmakqncasmgd.supabase.co';
-const SUPABASE_KEY = 'ap-south-1';
+const SUPABASE_URL = 'https://edockturmakqncasmgd.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkb2Nja3R1cm1ha3FuY2FzmWdkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NDAxODUsImV4cCI6MjEwMzIxNjE4NX0.h1pnFdi587E0_VitKl9dyDaJGwZ5DGE4a4RQD2nH0DI';
 
-const supabaseClient = supabase.createClient(edocckturmakqncasmgd, ap-south-1);
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let votes = { 1: 0, 2: 0 };
 let hasVoted = false;
