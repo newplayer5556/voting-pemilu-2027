@@ -6,209 +6,154 @@
 }
 
 body {
-    background-color: #0f172a;
-    color: #f8fafc;
+    background-color: #ffffff;
+    color: #1e293b;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    overflow-x: hidden;
 }
 
-.container {
-    max-width: 900px;
-    width: 100%;
-    text-align: center;
-}
-
-/* Header */
-.header {
-    margin-bottom: 30px;
-}
-
-.badge-pemilu {
-    background: #ef4444;
-    color: #fff;
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.header h1 {
-    font-size: 32px;
-    font-weight: 800;
-    margin: 12px 0 6px 0;
-    color: #ffffff;
-}
-
-.header p {
-    color: #94a3b8;
-    font-size: 14px;
-}
-
-/* Voting Grid Layout */
-.voting-grid {
-    display: flex;
-    gap: 24px;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    position: relative;
-}
-
-.vs-divider {
-    font-size: 24px;
-    font-weight: 900;
-    color: #64748b;
-    background: #1e293b;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #334155;
-}
-
-/* Card Styling */
-.card {
-    background: #1e293b;
-    border: 2px solid #334155;
-    border-radius: 20px;
-    padding: 24px;
-    width: 380px;
-    position: relative;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    user-select: none;
-    overflow: hidden;
-}
-
-.card:hover {
-    transform: translateY(-6px);
-    border-color: #3b82f6;
-    box-shadow: 0 20px 30px -10px rgba(59, 130, 246, 0.2);
-}
-
-.card-header {
+/* Navbar */
+.navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
+    padding: 16px 40px;
+    background: #ffffff;
+    border-bottom: 2px solid #f1f5f9;
 }
 
-.paslon-num {
-    background: #334155;
-    color: #fff;
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-weight: 800;
     font-size: 20px;
-    padding: 4px 14px;
-    border-radius: 10px;
+    letter-spacing: 0.5px;
 }
 
-.status-badge {
-    font-size: 11px;
+.logo-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-link {
+    background: none;
+    border: none;
+    font-size: 14px;
     font-weight: 700;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.1);
-    padding: 4px 10px;
-    border-radius: 6px;
+    color: #334155;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: color 0.2s;
 }
 
-.photo-wrapper {
-    width: 100%;
-    height: 200px;
+.nav-link:hover {
+    color: #467ab2;
+}
+
+.btn-hasil {
+    background: #467ab2;
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
     border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 16px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
 }
 
-.photo-wrapper img {
+.btn-hasil:hover {
+    background: #355f8d;
+}
+
+/* Main Voting Layout */
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.voting-grid {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.candidate-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Bingkai Frame Foto Sesuai Gambar */
+.photo-frame {
+    width: 260px;
+    height: 380px;
+    border-radius: 8px;
+    border: 6px solid #e2e8f0;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    background: #f8fafc;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.candidate-card:hover .photo-frame {
+    transform: translateY(-4px);
+    border-color: #cbd5e1;
+}
+
+.photo-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.card h2 {
+.btn-pilih {
+    width: 100%;
+    padding: 14px;
+    background: #467ab2;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
     font-size: 22px;
     font-weight: 700;
-    color: #f8fafc;
-}
-
-.tagline {
-    font-size: 13px;
-    color: #94a3b8;
-    margin-top: 4px;
-    margin-bottom: 20px;
-}
-
-.btn-coblos {
-    width: 100%;
-    padding: 12px;
-    background: #2563eb;
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 14px;
     cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(70, 122, 178, 0.3);
+    pointer-events: none;
     transition: background 0.2s;
-    pointer-events: none; /* Klik diproses oleh div .card */
 }
 
-.card:hover .btn-coblos {
-    background: #1d4ed8;
+.candidate-card:hover .btn-pilih {
+    background: #355f8d;
 }
 
-/* Result & Progress Bar */
-.result-box {
-    margin-top: 20px;
-    background: #0f172a;
-    padding: 12px;
-    border-radius: 10px;
-}
-
-.progress-bar {
-    background: #334155;
-    height: 10px;
-    border-radius: 5px;
-    overflow: hidden;
-    margin-bottom: 8px;
-}
-
-.progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #3b82f6, #60a5fa);
-    border-radius: 5px;
-    transition: width 0.6s ease;
-}
-
-.result-text {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.percent {
-    color: #60a5fa;
-}
-
-/* ANIMASI & EFEK COBLOS */
-/* 1. Lubang Bekas Coblos */
+/* Lubang Coblos & Stempel */
 .hole-mark {
     position: absolute;
     width: 28px;
     height: 28px;
-    background: #000000;
+    background: #000;
     border: 3px dashed #ef4444;
     border-radius: 50%;
-    transform: translate(-50%, -50%) scale(0);
-    box-shadow: inset 0 0 8px rgba(0,0,0,0.8), 0 0 12px rgba(239, 68, 68, 0.6);
-    animation: holePunch 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transform: translate(-50%, -50%);
+    animation: holePunch 0.3s forwards;
     z-index: 10;
     pointer-events: none;
 }
@@ -218,7 +163,6 @@ body {
     100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 }
 
-/* 2. Stempel SUARA SAH */
 .stamp {
     position: absolute;
     top: 40%;
@@ -230,12 +174,11 @@ body {
     font-weight: 900;
     padding: 8px 16px;
     border-radius: 8px;
-    letter-spacing: 2px;
     opacity: 0;
     pointer-events: none;
     z-index: 15;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .stamp.show {
@@ -243,45 +186,61 @@ body {
     transform: translate(-50%, -50%) rotate(-15deg) scale(1.1);
 }
 
-/* 3. Paku Terbang */
-#paku-anim {
+/* Modals */
+.modal {
+    display: none;
     position: fixed;
-    font-size: 40px;
-    pointer-events: none;
-    opacity: 0;
-    z-index: 999;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
 }
 
-/* Footer & Reset */
-.footer {
-    margin-top: 35px;
+.modal.active {
+    display: flex;
 }
 
-#info-text {
-    color: #94a3b8;
-    font-size: 13px;
-    margin-bottom: 12px;
+.modal-content {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }
 
-.btn-reset {
-    background: transparent;
-    border: 1px dashed #475569;
-    color: #94a3b8;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 12px;
+.close-btn {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 24px;
     cursor: pointer;
-    transition: all 0.2s;
+    color: #64748b;
 }
 
-.btn-reset:hover {
-    border-color: #ef4444;
-    color: #ef4444;
+.visimisi-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
 }
 
-/* Disabled state */
-.card.voted {
-    opacity: 0.85;
-    cursor: not-allowed;
+.vm-box {
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
 }
+
+.vm-box h3 { margin-bottom: 8px; color: #467ab2; }
+
+/* Progress Bar Hasil */
+.results-container { margin-top: 20px; display: flex; flex-direction: column; gap: 20px; }
+.result-label { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; }
+.progress-bar { background: #e2e8f0; height: 12px; border-radius: 6px; overflow: hidden; }
+.progress-fill { height: 100%; background: #467ab2; width: 0%; transition: width 0.5s ease; }
+
+.candidate-card.voted { opacity: 0.8; cursor: not-allowed; }

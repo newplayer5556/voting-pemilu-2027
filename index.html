@@ -3,110 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Voting Pemilu Digital 2026</title>
+    <title>Pemilu Ketua Digital</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Library Efek Confetti -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
 
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <span class="badge-pemilu">PEMILIHAN UMUM DIGITAL</span>
-            <h1>SURAT SUARA DIGITAL</h1>
-            <p>Arahkan kursor/sentuh kartu dan <strong>KLIK UNTUK MENCOBLOS</strong> kandidat pilihan Anda.</p>
-        </header>
+    <!-- Navbar Minimalis -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="logo-circle">📌</div>
+            <span>PEMILU KETUA</span>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-link" onclick="resetVoting()">reset</button>
+            <button class="nav-link" onclick="openModal('modal-visimisi')">VISI MISI KAMI</button>
+            <button class="btn-hasil" onclick="openModal('modal-hasil')">HASIL</button>
+        </div>
+    </nav>
 
-        <!-- Area Kartu Voting -->
+    <!-- Content Utama -->
+    <main class="main-container">
         <div class="voting-grid">
-
-            <!-- KANDIDAT 01 -->
-            <div class="card" id="card-1" onclick="coblos(1, event)">
-                <div class="card-header">
-                    <span class="paslon-num">01</span>
-                    <span class="status-badge" id="badge-1">SIAP DICOBLOS</span>
+            
+            <!-- Kandidat 1 -->
+            <div class="candidate-card" id="card-1" onclick="coblos(1, event)">
+                <div class="photo-frame">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80" alt="Kandidat 1">
                 </div>
-                
-                <div class="photo-wrapper">
-                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Paslon 01">
-                </div>
-
-                <h2>Budi & Agus</h2>
-                <p class="tagline">"Indonesia Maju & Inovatif"</p>
-
-                <button class="btn-coblos">
-                    📌 COBLOS PASLON 01
-                </button>
-
-                <!-- Visual Perhitungan Suara -->
-                <div class="result-box">
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="fill-1" style="width: 0%;"></div>
-                    </div>
-                    <div class="result-text">
-                        <span id="count-1">0 Suara</span>
-                        <span id="percent-1" class="percent">0%</span>
-                    </div>
-                </div>
-
-                <!-- Efek Stempel Sah & Lubang Coblos -->
+                <button class="btn-pilih">Pilih 1</button>
                 <div class="stamp" id="stamp-1">SUARA SAH!</div>
             </div>
 
-            <div class="vs-divider">VS</div>
-
-            <!-- KANDIDAT 02 -->
-            <div class="card" id="card-2" onclick="coblos(2, event)">
-                <div class="card-header">
-                    <span class="paslon-num">02</span>
-                    <span class="status-badge" id="badge-2">SIAP DICOBLOS</span>
+            <!-- Kandidat 2 -->
+            <div class="candidate-card" id="card-2" onclick="coblos(2, event)">
+                <div class="photo-frame">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80" alt="Kandidat 2">
                 </div>
-                
-                <div class="photo-wrapper">
-                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Paslon 02">
-                </div>
-
-                <h2>Siti & Dewi</h2>
-                <p class="tagline">"Rakyat Sejahtera & Adil"</p>
-
-                <button class="btn-coblos">
-                    📌 COBLOS PASLON 02
-                </button>
-
-                <!-- Visual Perhitungan Suara -->
-                <div class="result-box">
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="fill-2" style="width: 0%;"></div>
-                    </div>
-                    <div class="result-text">
-                        <span id="count-2">0 Suara</span>
-                        <span id="percent-2" class="percent">0%</span>
-                    </div>
-                </div>
-
-                <!-- Efek Stempel Sah & Lubang Coblos -->
+                <button class="btn-pilih">Pilih 2</button>
                 <div class="stamp" id="stamp-2">SUARA SAH!</div>
             </div>
 
         </div>
+    </main>
 
-        <!-- Footer Notice & Reset Button -->
-        <footer class="footer">
-            <p id="info-text">💡 Pilihan Anda bersifat rahasia dan aman.</p>
-            <button class="btn-reset" onclick="resetVoting()">🔄 Reset Suara (Demo Mode)</button>
-        </footer>
+    <!-- Modal Visi & Misi -->
+    <div class="modal" id="modal-visimisi">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-visimisi')">&times;</span>
+            <h2>Visi & Misi Paslon</h2>
+            <div class="visimisi-grid">
+                <div class="vm-box">
+                    <h3>Paslon 01</h3>
+                    <p><strong>Visi:</strong> Mewujudkan kepemimpinan yang inovatif dan transparan.</p>
+                    <p><strong>Misi:</strong> Meningkatkan kolaborasi dan kualitas program kerja.</p>
+                </div>
+                <div class="vm-box">
+                    <h3>Paslon 02</h3>
+                    <p><strong>Visi:</strong> Menciptakan lingkungan yang adil, solid, dan sejahtera.</p>
+                    <p><strong>Misi:</strong> Memperjuangkan aspirasi dan integritas bersama.</p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- Animasi Paku Terbang -->
-    <div id="paku-anim">📌</div>
+    <!-- Modal Hasil Voting -->
+    <div class="modal" id="modal-hasil">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-hasil')">&times;</span>
+            <h2>Hasil Perolehan Suara Real-Time</h2>
+            <div class="results-container">
+                <div class="result-item">
+                    <div class="result-label">
+                        <span>Kandidat 01</span>
+                        <span id="count-1">0 Suara (0%)</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="fill-1"></div></div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">
+                        <span>Kandidat 02</span>
+                        <span id="count-2">0 Suara (0%)</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="fill-2"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <!-- Library Supabase (Ditambahkan di sini) -->
+    <!-- SDK Supabase & Script -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
-    <!-- Script Logika -->
     <script src="script.js"></script>
 </body>
 </html>
