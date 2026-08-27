@@ -1,7 +1,7 @@
-const SUPABASE_URL = 'edocckturmakqncasmgd';
+const SUPABASE_URL = 'https://edocckturmakqncasmgd.supabase.co';
 const SUPABASE_KEY = 'ap-south-1';
 
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabaseClient = supabase.createClient(edocckturmakqncasmgd, ap-south-1);
 
 let votes = { 1: 0, 2: 0 };
 let hasVoted = false;
@@ -13,7 +13,7 @@ window.onload = async function() {
 
     await fetchVotesFromSupabase();
     
-    // Subscribe Real-time
+    // Auto Real-time update
     supabaseClient
         .channel('public:votes')
         .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'votes' }, payload => {
@@ -41,7 +41,7 @@ async function coblos(candidateId, event) {
     hasVoted = true;
     localStorage.setItem('pemilu_has_voted', 'true');
 
-    // Animasi Lubang & Stempel
+    // Buat animasi lubang dan stempel
     const card = document.getElementById(`card-${candidateId}`);
     const rect = card.getBoundingClientRect();
     const hole = document.createElement('div');
@@ -53,14 +53,13 @@ async function coblos(candidateId, event) {
     setTimeout(() => { document.getElementById(`stamp-${candidateId}`).classList.add('show'); }, 200);
     confetti({ particleCount: 80, spread: 60, origin: { y: 0.7 } });
 
-    // Update DB
+    // Kirim data ke Supabase
     const currentCount = votes[candidateId] || 0;
     await supabaseClient.from('votes').update({ vote_count: currentCount + 1 }).eq('candidate_id', candidateId);
 
     votes[candidateId]++;
     updateUI();
     
-    // Otomatis buka modal hasil setelah 1.5 detik
     setTimeout(() => { openModal('modal-hasil'); }, 1500);
 }
 
@@ -80,7 +79,6 @@ function updateUI() {
     }
 }
 
-// Modal Helpers
 function openModal(id) { document.getElementById(id).classList.add('active'); }
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 

@@ -11,7 +11,7 @@ body {
     min-height: 100vh;
 }
 
-/* Navbar */
+/* Navbar Style */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -27,7 +27,6 @@ body {
     gap: 12px;
     font-weight: 800;
     font-size: 20px;
-    letter-spacing: 0.5px;
 }
 
 .logo-circle {
@@ -55,7 +54,6 @@ body {
     color: #334155;
     cursor: pointer;
     text-transform: uppercase;
-    transition: color 0.2s;
 }
 
 .nav-link:hover {
@@ -71,14 +69,13 @@ body {
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    transition: background 0.2s;
 }
 
 .btn-hasil:hover {
     background: #355f8d;
 }
 
-/* Main Voting Layout */
+/* Area Kandidat */
 .main-container {
     display: flex;
     justify-content: center;
@@ -102,7 +99,6 @@ body {
     cursor: pointer;
 }
 
-/* Bingkai Frame Foto Sesuai Gambar */
 .photo-frame {
     width: 260px;
     height: 380px;
@@ -111,7 +107,6 @@ body {
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     background: #f8fafc;
-    transition: transform 0.2s, border-color 0.2s;
 }
 
 .candidate-card:hover .photo-frame {
@@ -135,16 +130,14 @@ body {
     font-size: 22px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 6px -1px rgba(70, 122, 178, 0.3);
     pointer-events: none;
-    transition: background 0.2s;
 }
 
 .candidate-card:hover .btn-pilih {
     background: #355f8d;
 }
 
-/* Lubang Coblos & Stempel */
+/* Animasi Lubang & Stempel */
 .hole-mark {
     position: absolute;
     width: 28px;
@@ -186,7 +179,7 @@ body {
     transform: translate(-50%, -50%) rotate(-15deg) scale(1.1);
 }
 
-/* Modals */
+/* Pop-up Modals */
 .modal {
     display: none;
     position: fixed;

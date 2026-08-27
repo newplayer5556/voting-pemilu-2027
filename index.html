@@ -6,11 +6,12 @@
     <title>Pemilu Ketua Digital</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Library Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
 
-    <!-- Navbar Minimalis -->
+    <!-- Navbar Atas -->
     <nav class="navbar">
         <div class="nav-brand">
             <div class="logo-circle">📌</div>
@@ -23,7 +24,7 @@
         </div>
     </nav>
 
-    <!-- Content Utama -->
+    <!-- Kartu Kandidat -->
     <main class="main-container">
         <div class="voting-grid">
             
@@ -48,7 +49,7 @@
         </div>
     </main>
 
-    <!-- Modal Visi & Misi -->
+    <!-- Pop-up Visi & Misi -->
     <div class="modal" id="modal-visimisi">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-visimisi')">&times;</span>
@@ -68,11 +69,11 @@
         </div>
     </div>
 
-    <!-- Modal Hasil Voting -->
+    <!-- Pop-up Hasil Voting -->
     <div class="modal" id="modal-hasil">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-hasil')">&times;</span>
-            <h2>Hasil Perolehan Suara Real-Time</h2>
+            <h2>Hasil Perolehan Suara</h2>
             <div class="results-container">
                 <div class="result-item">
                     <div class="result-label">
@@ -92,7 +93,7 @@
         </div>
     </div>
 
-    <!-- SDK Supabase & Script -->
+    <!-- Library Supabase & JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
 </body>
